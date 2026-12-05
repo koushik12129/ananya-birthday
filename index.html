@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Ananya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="fl" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4.5" r="3.6"/><circle cx="15.2" cy="8.3" r="3.6"/><circle cx="13.2" cy="14.4" r="3.6"/><circle cx="6.8" cy="14.4" r="3.6"/><circle cx="4.8" cy="8.3" r="3.6"/></g><circle cx="10" cy="10" r="2.6" fill="#e0b96a"/></symbol></svg>
+
+<!-- STEP 1: HEART AND ARROW -->
+<section class="stage on" id="s1">
+  <div class="hw"><div class="glow"></div>
+    <svg id="heart" viewBox="0 0 100 90"><defs><radialGradient id="hg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffc9d9"/><stop offset=".55" stop-color="#d9647f"/><stop offset="1" stop-color="#a03758"/></radialGradient></defs>
+      <path d="M50 88C12 58 0 38 0 24 0 10 11 0 25 0c11 0 20 6 25 14C55 6 64 0 75 0c14 0 25 10 25 24 0 14-12 34-50 64z" fill="url(#hg)"/>
+      <path d="M17 15c4-6 12-9 19-6" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+  </div>
+  <p class="hint">Pull the arrow and unlock your special surprise.</p>
+  <svg id="bowsvg" viewBox="0 0 220 200"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#b98a52"/><stop offset=".5" stop-color="#f0d9a0"/><stop offset="1" stop-color="#b98a52"/></linearGradient></defs>
+    <path d="M30 110Q110 8 190 110" fill="none" stroke="url(#gd)" stroke-width="6" stroke-linecap="round"/>
+    <path id="str" d="M30 110L110 110L190 110" fill="none" stroke="#8e6bb8" stroke-width="1.6"/>
+    <g id="arrow"><line x1="110" y1="38" x2="110" y2="112" stroke="#d8b56a" stroke-width="3" stroke-linecap="round"/><path d="M103 42L110 18L117 42Z" fill="#c98b9f"/><path d="M110 112l-7 12M110 112l7 12M110 104l-7 12M110 104l7 12" stroke="#e8a2b8" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+</section>
+
+<!-- BIRTHDAY INTRO -->
+<section class="stage birthday-intro" id="birthday">
+  <p class="cap">A SPECIAL DAY FOR YOU</p>
+  <h1>Happy Birthday<br>Ananya</h1>
+</section>
+
+<!-- STEP 2: MAGICAL TREE -->
+<section class="stage" id="s2">
+  <div class="tt"><p class="cap">HAPPY BIRTHDAY</p><h1>ANANYA</h1></div>
+  <p class="tt2">Today is all about celebrating the wonderful person you are.</p>
+  <button class="btn nx" data-go="cake">Continue</button>
+  <svg id="tsvg" viewBox="0 0 400 400"><defs><radialGradient id="lg"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="200" cy="190" r="200" fill="url(#lg)"/><ellipse cx="200" cy="388" rx="175" ry="14" fill="#dccbe8"/>
+    <path class="tp" pathLength="1" style="--d:0s;--t:1.8s;stroke-width:15" d="M200 388C196 330 205 285 200 225"/>
+    <path class="tp" pathLength="1" style="--d:1.4s;stroke-width:7" d="M200 305C170 285 140 270 108 232"/>
+    <path class="tp" pathLength="1" style="--d:1.6s;stroke-width:7" d="M200 295C235 275 265 262 294 224"/>
+    <path class="tp" pathLength="1" style="--d:1.9s;stroke-width:6" d="M200 255C185 220 170 195 148 160"/>
+    <path class="tp" pathLength="1" style="--d:2.1s;stroke-width:6" d="M200 250C215 215 235 190 256 156"/>
+    <path class="tp" pathLength="1" style="--d:2.3s;stroke-width:5" d="M200 232C200 200 200 175 203 138"/>
+    <g id="lv"></g></svg>
+</section>
+
+<!-- CAKE ASSEMBLY -->
+<section class="stage" id="cake">
+  <h2 class="cake-title">It's officially your day</h2>
+  <svg class="cake-svg" viewBox="0 0 320 270" role="img" aria-label="Cake slices assembling into a birthday cake with a lit candle">
+    <ellipse class="cake-plate" cx="160" cy="237" rx="125" ry="17"/>
+    <path class="cake-part cake-body" d="M52 137C52 120 100 107 160 107S268 120 268 137V198C268 215 220 228 160 228S52 215 52 198Z"/>
+    <ellipse class="cake-part cake-top" cx="160" cy="137" rx="108" ry="30"/>
+    <path class="cake-part cake-slice slice-a" d="M160 137 52 137C52 120 100 107 160 107Z"/>
+    <path class="cake-part cake-slice slice-b" d="M160 137 160 107C220 107 268 120 268 137Z"/>
+    <path class="cake-part cake-slice slice-c" d="M160 137 268 137C268 154 220 168 160 168Z"/>
+    <path class="cake-part cake-slice slice-d" d="M160 137 160 168C100 168 52 154 52 137Z"/>
+    <path class="cake-part cake-icing" d="M52 160C96 183 224 183 268 160V170C224 194 96 194 52 170Z"/>
+    <g class="cake-part cake-candle">
+      <rect x="153" y="61" width="14" height="48" rx="4"/>
+      <path d="M160 61V53" class="wick"/>
+    </g>
+    <path class="flame" d="M160 49C145 39 157 27 161 20 169 31 176 40 160 49Z"/>
+  </svg>
+  <button class="btn cake-continue" id="cake-next" data-go="3">Continue to balloons</button>
+</section>
+
+<!-- STEP 3: BALLOONS -->
+<section class="stage" id="s3">
+  <h2>Pop a balloon to read a little secret</h2><p class="cnt" id="cnt">0 / 14</p>
+  <div id="bl"></div>
+  <p id="msg"></p>
+  <button class="btn later" id="n3" data-go="4">Continue to memories</button>
+</section>
+
+<!-- STEP 4: GALLERY -->
+<section class="stage" id="s4">
+  <h2 class="gh">Beautiful Moments, Beautiful Memories</h2>
+  <div id="gr"></div>
+  <nav class="gallery-nav" aria-label="Photo carousel navigation">
+    <button class="gallery-arrow" id="gprev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <button class="gallery-arrow" id="gnext" type="button" aria-label="Next photo">&rsaquo;</button>
+  </nav>
+</section>
+<div id="lb"><button class="lbx" id="lbx" aria-label="Close">&times;</button><button class="lbn l" id="lbp" aria-label="Previous">&lsaquo;</button>
+  <div class="lbw" id="lbw"><img id="lbi" alt=""></div><button class="lbn r" id="lbnx" aria-label="Next">&rsaquo;</button>
+  <button class="btn" id="lbl">Open your letter &#9993;</button></div>
+
+<!-- STEP 5: LETTER + FINALE -->
+<section class="stage" id="s5">
+  <div class="env" id="env"><div class="flap"></div><div class="pocket"></div><div class="seal">&hearts;</div><p class="tap">Tap to open</p></div>
+  <article class="paper" id="paper">
+    <svg class="fo a"><use href="#fl"/></svg><svg class="fo b"><use href="#fl"/></svg>
+    <p class="dear">Dear Ananya,</p>
+    <p>Some people make life a little more beautiful simply by being who they are, and you are one of those people.</p>
+    <p>You are genuinely one of the kindest and most wonderful people I know. Your intelligence, good manners, simplicity and positive attitude make you truly special.</p>
+    <p>I really appreciate the way you listen, understand and value the things people share with you. Your thoughtful nature and willingness to understand others are qualities that deserve appreciation.</p>
+    <p>Thank you for always being supportive, for listening to my thoughts and for appreciating my creative work and reels. Even the little things you do can bring a genuine smile.</p>
+    <p>I hope you never lose the beautiful qualities that make you who you are.</p>
+    <p>Always keep smiling, keep learning, keep growing and keep chasing your dreams.</p>
+    <p>May your life be filled with happiness, success, peace and countless beautiful memories.</p>
+    <p>Thank you for being such a genuine and wonderful friend. I am truly grateful to know you.</p>
+    <p>With warm wishes and gratitude,</p>
+    <p class="sig">HAPPY BIRTHDAY, ANANYA!</p>
+    <button class="btn" data-go="6">Continue</button>
+  </article>
+</section>
+<section class="stage" id="s6">
+  <canvas id="cf"></canvas>
+  <div class="fin"><p class="cap">HAPPY BIRTHDAY</p><h1 class="shine">KEEP SHINING, ANANYA!</h1>
+    <p class="tt2f">Wishing you a year as warm, graceful and bright as you are.</p>
+    <p class="from">From Koushik</p>
+    <button class="btn" onclick="location.reload()">Replay</button></div>
+</section>
+<div id="flash"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
