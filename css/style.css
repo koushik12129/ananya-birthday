@@ -2,7 +2,7 @@
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;
+html,body{height:100%;height:100dvh;overflow:hidden;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;
   background:linear-gradient(165deg,#fbe4ec 0%,#e9ddf7 60%,#fff3e2 100%)}
 .stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;z-index:1;
@@ -115,8 +115,8 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,7vw,3re
 
 /* step 4 */
 #s4{justify-content:flex-start}
-.gh{padding:3vh 12px 12px}
-#gr{flex:1;min-height:0;width:min(1080px,100%);display:flex;align-items:center;gap:16px;overflow-x:auto;overflow-y:hidden;
+.gh{order:1;padding:calc(env(safe-area-inset-top,0px) + 2vh) 12px 8px}
+#gr{order:3;flex:1;min-height:0;width:min(1080px,100%);display:flex;align-items:center;gap:16px;overflow-x:auto;overflow-y:hidden;
   padding:6px 16px 28px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scroll-behavior:smooth;
   overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #gr::-webkit-scrollbar{display:none}
@@ -132,7 +132,8 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,7vw,3re
     padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
   #lb{inset:0 0 auto;height:100vh;height:100dvh;
     padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
-  .gallery-nav{bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .gallery-nav{margin-bottom:4px}
+  .gallery-continue{right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
   .paper{max-height:calc(100vh - 40px);
     max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 40px)}
   #gr{padding-left:0;padding-right:0}
@@ -143,15 +144,18 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,7vw,3re
 #gr figure:hover img{transform:scale(1.06)}
 .ph img{display:none}
 .ph::after,.lbw.ph::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-size:1.3rem;color:#8e6bb8bb}
-.gallery-nav{--gallery-arrow-size:46px;--gallery-arrow-color:var(--ink);--gallery-arrow-background:#fff9;--gallery-arrow-border:var(--gold);
-  position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:3;
-  display:flex;justify-content:center;gap:12px;pointer-events:none}
+.gallery-nav{--gallery-arrow-size:44px;--gallery-arrow-color:var(--ink);--gallery-arrow-background:#fff9;--gallery-arrow-border:var(--gold);
+  order:2;
+  position:relative;z-index:3;display:flex;justify-content:center;gap:12px;margin:2px 0 8px;pointer-events:none}
 .gallery-arrow{width:var(--gallery-arrow-size);height:var(--gallery-arrow-size);border:1px solid var(--gallery-arrow-border);border-radius:50%;
   background:var(--gallery-arrow-background);backdrop-filter:blur(6px);color:var(--gallery-arrow-color);
   font:600 1.8rem 'Cormorant Garamond',serif;line-height:1;cursor:pointer;pointer-events:auto;
   box-shadow:0 6px 18px #c9a45c33;transition:transform .3s,box-shadow .3s}
 .gallery-arrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px #c9a45c55}
 .gallery-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.gallery-continue{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:4;
+  margin:0;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .35s,transform .35s}
+.gallery-continue.show{opacity:1;pointer-events:auto;transform:none}
 #lb{position:fixed;inset:0;z-index:60;background:#3a1f3de8;display:flex;flex-direction:column;align-items:center;justify-content:center;
   opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px)}
 #lb.on{opacity:1;visibility:visible}

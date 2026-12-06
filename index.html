@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>For Ananya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="fl" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4.5" r="3.6"/><circle cx="15.2" cy="8.3" r="3.6"/><circle cx="13.2" cy="14.4" r="3.6"/><circle cx="6.8" cy="14.4" r="3.6"/><circle cx="4.8" cy="8.3" r="3.6"/></g><circle cx="10" cy="10" r="2.6" fill="#e0b96a"/></symbol></svg>
@@ -79,15 +79,16 @@
 <!-- STEP 4: GALLERY -->
 <section class="stage" id="s4">
   <h2 class="gh">Beautiful Moments, Beautiful Memories</h2>
-  <div id="gr"></div>
   <nav class="gallery-nav" aria-label="Photo carousel navigation">
     <button class="gallery-arrow" id="gprev" type="button" aria-label="Previous photo">&lsaquo;</button>
     <button class="gallery-arrow" id="gnext" type="button" aria-label="Next photo">&rsaquo;</button>
   </nav>
+  <div id="gr"></div>
+  <button class="btn gallery-continue" id="gallery-next" type="button">Continue</button>
 </section>
 <div id="lb"><button class="lbx" id="lbx" aria-label="Close">&times;</button><button class="lbn l" id="lbp" aria-label="Previous">&lsaquo;</button>
   <div class="lbw" id="lbw"><img id="lbi" alt=""></div><button class="lbn r" id="lbnx" aria-label="Next">&rsaquo;</button>
-  <button class="btn" id="lbl">Open your letter &#9993;</button></div>
+  <button class="btn" id="lbl">Continue &#9993;</button></div>
 
 <!-- STEP 5: LETTER + FINALE -->
 <section class="stage" id="s5">
@@ -116,6 +117,6 @@
     <button class="btn" onclick="location.reload()">Replay</button></div>
 </section>
 <div id="flash"></div>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

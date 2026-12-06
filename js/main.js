@@ -174,6 +174,7 @@ function show(i) {
   im.onload = () => im.style.opacity = 1; im.onerror = () => w.classList.add('ph');
   im.alt = PHOTOS[li].alt; im.src = PHOTOS[li].src;
   $('#lb').classList.add('on');
+  $('#gallery-next').classList.add('show');
 }
 function navigateGallery(direction) {
   const g = $('#gr'), slides = [...g.children];
@@ -186,12 +187,25 @@ function navigateGallery(direction) {
   }, { index: 0, distance: Infinity }).index;
   const next = (current + direction + slides.length) % slides.length;
   slides[next].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  if (next === slides.length - 1) $('#gallery-next').classList.add('show');
 }
 $('#gprev').onclick = () => navigateGallery(-1);
 $('#gnext').onclick = () => navigateGallery(1);
 $('#lbp').onclick = () => show(li - 1); $('#lbnx').onclick = () => show(li + 1);
 $('#lbx').onclick = () => $('#lb').classList.remove('on');
 $('#lbl').onclick = () => { $('#lb').classList.remove('on'); setTimeout(() => go(5), 350); };
+$('#gallery-next').onclick = () => go(5);
+$('#gr').addEventListener('scroll', () => {
+  const g = $('#gr'), slides = [...g.children];
+  if (!slides.length) return;
+  const center = g.getBoundingClientRect().left + g.clientWidth / 2;
+  const nearest = slides.reduce((best, slide, i) => {
+    const r = slide.getBoundingClientRect();
+    const distance = Math.abs(r.left + r.width / 2 - center);
+    return distance < best.distance ? { index: i, distance } : best;
+  }, { index: 0, distance: Infinity });
+  if (nearest.index === slides.length - 1) $('#gallery-next').classList.add('show');
+});
 let sx = null;
 $('#lb').addEventListener('pointerdown', e => sx = e.clientX);
 $('#lb').addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 60 && e.target.closest('.lbw')) show(li + (e.clientX < sx ? 1 : -1)); sx = null; });
