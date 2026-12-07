@@ -11,6 +11,7 @@ const PHOTOS = [
   { src: 'images/08.jpeg', alt: 'Memory 8' }
 ];
 /* ======================================================================================== */
+const MUSIC_TRACKS = ['music/01.mpeg', 'music/02.mpeg', 'music/03.mpeg'];
 const COMPLIMENTS = [
   'You have a genuinely beautiful heart.',
   'Your kindness makes you truly special.',
@@ -28,25 +29,108 @@ const COMPLIMENTS = [
   'You are a wonderful friend, and I am grateful to know you.'
 ];
 const $ = s => document.querySelector(s), R = Math.random;
+const music = $('#background-audio'), musicButton = $('#music-toggle');
+const musicButtonLabel = musicButton.querySelector('span:last-child');
 const PINKS = ['#f7c6d4', '#efb0c5', '#e3d3f6', '#fff0f3'];
-let cur = 's1', T, stageTimer, t0 = 0, popped = 0, li = 0;
+const LEAF_COLORS = ['#a8c99a', '#7fae80', '#b6c98a', '#d2bd78'];
+const CONFETTI_COLORS = ['#e0b96a', '#c98b9f', '#8e6bb8', '#f4a6c0', '#fff0c9'];
+const cakeCanvas = $('#cake-cut-canvas'), cakeCtx = cakeCanvas.getContext('2d');
+let cur = 'opening', T, stageTimer, t0 = 0, popped = 0, li = 0;
+let musicIndex = 0, musicStarted = false, musicMuted = false;
+let cakeCutPoints = [], cakePointerId = null, cakeCutInsideLength = 0, cakeCutDone = false, cakeCutResetTimer;
 
 function go(target) {
-  const id = ['birthday', 'cake'].includes(target) ? target : String(target).startsWith('s') ? String(target) : 's' + target;
+  const id = ['birthday', 'cake', 'room', 'opening'].includes(target) ? target : String(target).startsWith('s') ? String(target) : 's' + target;
   cur = id;
   clearTimeout(stageTimer);
   document.querySelectorAll('.stage').forEach(s => s.classList.toggle('on', s.id === id));
   clearInterval(T);
   ({ s2: tree, cake, s3: balloons, s4: gallery, s5: letter, s6: finale }[id] || (() => {}))();
-  if (['s2', 's3', 's5', 's6'].includes(id)) T = setInterval(spawn, id === 's6' ? 260 : 700);
+  if (id === 'room') document.querySelectorAll('.pt,.leaf,.confetti').forEach(p => p.remove());
+  else T = setInterval(spawn, 650);
   if (id === 'birthday') stageTimer = setTimeout(() => go('s2'), 3600);
   if (id === 'cake') {
     stageTimer = setTimeout(() => {
-      if (cur === 'cake') $('#cake').classList.add('ready');
+      if (cur === 'cake') {
+        $('#cake').classList.add('ready');
+        cakeCanvas.setAttribute('aria-disabled', 'false');
+      }
     }, 4200);
   }
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+
+/* ---------- opening sequence ---------- */
+let sequenceBusy = false;
+function updateMusicButton() {
+  const label = musicMuted ? 'Unmute music' : 'Mute music';
+  musicButtonLabel.textContent = label;
+  musicButton.setAttribute('aria-label', label);
+  musicButton.setAttribute('aria-pressed', String(musicStarted && !musicMuted));
+}
+function handleMusicPlaybackError(error) {
+  console.error('Background music could not be played.', error);
+  musicStarted = false;
+  musicMuted = true;
+  music.muted = true;
+  updateMusicButton();
+}
+async function playCurrentMusic() {
+  try {
+    await music.play();
+  } catch (error) {
+    handleMusicPlaybackError(error);
+  }
+}
+function startMusic() {
+  musicStarted = true;
+  musicMuted = false;
+  music.muted = false;
+  if (!music.src) music.src = MUSIC_TRACKS[musicIndex];
+  updateMusicButton();
+  playCurrentMusic();
+}
+music.addEventListener('ended', () => {
+  if (!musicStarted) return;
+  musicIndex = (musicIndex + 1) % MUSIC_TRACKS.length;
+  music.src = MUSIC_TRACKS[musicIndex];
+  music.muted = musicMuted;
+  playCurrentMusic();
+});
+musicButton.addEventListener('click', () => {
+  musicMuted = !musicMuted;
+  music.muted = musicMuted;
+  if (!musicMuted) {
+    musicStarted = true;
+    if (!music.src) music.src = MUSIC_TRACKS[musicIndex];
+    playCurrentMusic();
+  }
+  updateMusicButton();
+});
+$('#envelope-open').addEventListener('click', () => {
+  if (sequenceBusy) return;
+  sequenceBusy = true;
+  if (!musicStarted) startMusic();
+  $('#heart-transition').classList.add('play');
+  setTimeout(() => go('room'), 900);
+  setTimeout(() => {
+    $('#heart-transition').classList.remove('play');
+    sequenceBusy = false;
+  }, 1550);
+});
+$('#lights-on').addEventListener('click', () => {
+  if (sequenceBusy) return;
+  sequenceBusy = true;
+  const button = $('#lights-on');
+  button.disabled = true;
+  $('#light-flash').classList.add('lit');
+  setTimeout(() => go('s1'), 650);
+  setTimeout(() => {
+    $('#light-flash').classList.remove('lit');
+    button.disabled = false;
+    sequenceBusy = false;
+  }, 1400);
+});
 
 /* ---------- shared effects ---------- */
 function burst(x, y, cols, n = 14, d = 70) {
@@ -58,11 +142,15 @@ function burst(x, y, cols, n = 14, d = 70) {
       { duration: 700 + R() * 400, easing: 'ease-out' }).onfinish = () => s.remove();
   }
 }
-function petal() {
-  const p = document.createElement('i'), z = 9 + R() * 8;
-  p.className = 'pt';
-  p.style.cssText = `left:${R() * 100}vw;--dx:${R() * 160 - 80}px;animation-duration:${7 + R() * 6}s;width:${z}px;height:${z}px;background:${PINKS[R() * 4 | 0]}`;
-  document.body.appendChild(p); p.onanimationend = () => p.remove();
+function fallingDecor() {
+  const roll = R(), kind = roll < .4 ? 'pt' : roll < .7 ? 'leaf' : 'confetti';
+  const size = kind === 'confetti' ? 5 + R() * 7 : 9 + R() * 9;
+  const colors = kind === 'pt' ? PINKS : kind === 'leaf' ? LEAF_COLORS : CONFETTI_COLORS;
+  const p = document.createElement('i');
+  p.className = kind + (kind === 'confetti' && R() < .3 ? ' round' : '');
+  p.style.cssText = `left:${R() * Math.max(1, innerWidth - size)}px;--mid-dx:${R() * 100 - 50}px;--dx:${R() * 180 - 90}px;--mid-turn:${R() * 360 - 180}deg;--turn:${R() * 900 - 450}deg;--fall-duration:${8 + R() * 8}s;width:${size}px;height:${kind === 'confetti' ? size * (.6 + R() * 1.2) : size}px;background:${colors[R() * colors.length | 0]}`;
+  document.body.appendChild(p);
+  p.onanimationend = () => p.remove();
 }
 function heart(fromTree) {
   const h = document.createElement('i'); let x, y;
@@ -73,7 +161,7 @@ function heart(fromTree) {
   document.body.appendChild(h); h.onanimationend = () => h.remove();
 }
 function spawn() {
-  petal();
+  fallingDecor();
   if (cur === 's2' && Date.now() - t0 > 4000 && R() < .75) heart(true);
   if (cur === 's6') heart(false);
 }
@@ -129,7 +217,142 @@ function tree() {
 
 function cake() {
   $('#cake').classList.remove('ready');
+  cakeCanvas.setAttribute('aria-disabled', 'true');
+  $('#cake-cut-prompt').textContent = 'Cut the cake';
+  cakeCutPoints = [];
+  cakePointerId = null;
+  cakeCutInsideLength = 0;
+  cakeCutDone = false;
+  clearTimeout(cakeCutResetTimer);
+  resizeCakeCanvas();
+  drawCakeCut();
 }
+
+function resizeCakeCanvas() {
+  const rect = cakeCanvas.getBoundingClientRect(), scale = Math.max(1, window.devicePixelRatio || 1);
+  cakeCanvas.width = Math.round(rect.width * scale);
+  cakeCanvas.height = Math.round(rect.height * scale);
+  cakeCtx.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+function cakePoint(event) {
+  const rect = cakeCanvas.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(320, (event.clientX - rect.left) * 320 / rect.width)),
+    y: Math.max(0, Math.min(270, (event.clientY - rect.top) * 270 / rect.height))
+  };
+}
+
+function drawCakeCut() {
+  const rect = cakeCanvas.getBoundingClientRect();
+  cakeCtx.clearRect(0, 0, rect.width, rect.height);
+  if (cakeCutPoints.length < 2) return;
+  cakeCtx.save();
+  cakeCtx.beginPath();
+  cakeCutPoints.forEach((point, index) => {
+    const x = point.x * rect.width / 320, y = point.y * rect.height / 270;
+    if (index === 0) cakeCtx.moveTo(x, y);
+    else cakeCtx.lineTo(x, y);
+  });
+  cakeCtx.lineCap = 'round';
+  cakeCtx.lineJoin = 'round';
+  cakeCtx.strokeStyle = '#fff8ee';
+  cakeCtx.lineWidth = 5;
+  cakeCtx.shadowColor = '#d9647f';
+  cakeCtx.shadowBlur = 14;
+  cakeCtx.stroke();
+  cakeCtx.restore();
+}
+
+function addCakeCutPoint(point) {
+  const previous = cakeCutPoints[cakeCutPoints.length - 1];
+  if (previous) cakeCutInsideLength += cakeSegmentInsideLength(previous, point);
+  cakeCutPoints.push(point);
+  drawCakeCut();
+}
+
+function cakeSegmentInsideLength(start, end) {
+  const dx = end.x - start.x, dy = end.y - start.y;
+  let enter = 0, leave = 1;
+  const clips = [[-dx, start.x - 62], [dx, 258 - start.x], [-dy, start.y - 117], [dy, 218 - start.y]];
+  for (const [direction, distance] of clips) {
+    if (direction === 0) {
+      if (distance < 0) return 0;
+      continue;
+    }
+    const ratio = distance / direction;
+    if (direction < 0) enter = Math.max(enter, ratio);
+    else leave = Math.min(leave, ratio);
+    if (enter > leave) return 0;
+  }
+  return Math.hypot(dx, dy) * (leave - enter);
+}
+
+function cakeEdge(point) {
+  const edges = [
+    { name: 'left', distance: Math.abs(point.x - 52) },
+    { name: 'right', distance: Math.abs(point.x - 268) },
+    { name: 'top', distance: Math.abs(point.y - 107) },
+    { name: 'bottom', distance: Math.abs(point.y - 228) }
+  ];
+  edges.sort((a, b) => a.distance - b.distance);
+  const edge = edges[0];
+  if (edge.distance > 30) return null;
+  if ((edge.name === 'left' || edge.name === 'right') && (point.y < 77 || point.y > 258)) return null;
+  if ((edge.name === 'top' || edge.name === 'bottom') && (point.x < 22 || point.x > 298)) return null;
+  return edge.name;
+}
+
+function completeCakeCut() {
+  if (cakeCutPoints.length < 2) return false;
+  const startEdge = cakeEdge(cakeCutPoints[0]);
+  const endEdge = cakeEdge(cakeCutPoints[cakeCutPoints.length - 1]);
+  return startEdge !== null && endEdge !== null && startEdge !== endEdge && cakeCutInsideLength >= 70;
+}
+
+cakeCanvas.addEventListener('pointerdown', event => {
+  if (cur !== 'cake' || !$('#cake').classList.contains('ready') || cakeCutDone) return;
+  clearTimeout(cakeCutResetTimer);
+  cakePointerId = event.pointerId;
+  cakeCutPoints = [];
+  cakeCutInsideLength = 0;
+  cakeCanvas.setPointerCapture(event.pointerId);
+  addCakeCutPoint(cakePoint(event));
+});
+cakeCanvas.addEventListener('pointermove', event => {
+  if (event.pointerId === cakePointerId) addCakeCutPoint(cakePoint(event));
+});
+cakeCanvas.addEventListener('pointerup', event => {
+  if (event.pointerId !== cakePointerId) return;
+  addCakeCutPoint(cakePoint(event));
+  cakePointerId = null;
+  if (completeCakeCut()) {
+    cakeCutDone = true;
+    $('#cake-cut-prompt').textContent = 'Beautifully done!';
+    const rect = cakeCanvas.getBoundingClientRect(), middle = cakeCutPoints[cakeCutPoints.length >> 1];
+    burst(rect.left + middle.x * rect.width / 320, rect.top + middle.y * rect.height / 270,
+      ['#fff', '#f7c6d4', '#e0b96a', '#d9647f'], 20, 90);
+    setTimeout(() => go('s3'), 550);
+    return;
+  }
+  cakeCutResetTimer = setTimeout(() => {
+    cakeCutPoints = [];
+    cakeCutInsideLength = 0;
+    drawCakeCut();
+  }, 450);
+});
+cakeCanvas.addEventListener('pointercancel', event => {
+  if (event.pointerId !== cakePointerId) return;
+  cakePointerId = null;
+  cakeCutPoints = [];
+  cakeCutInsideLength = 0;
+  drawCakeCut();
+});
+window.addEventListener('resize', () => {
+  if (cur !== 'cake') return;
+  resizeCakeCanvas();
+  drawCakeCut();
+});
 
 /* ---------- STEP 3: balloons ---------- */
 const BC = [['#f9c9d8', '#f3a6bf'], ['#e3d3f6', '#c5a8ea'], ['#fde4d3', '#f6c3a6'], ['#d6e8f7', '#a9cdec'], ['#f7d6e0', '#e8a2b8'], ['#e9defa', '#cdb5f0'], ['#fff0c9', '#f0d083']];
@@ -241,3 +464,6 @@ function finale() {
     requestAnimationFrame(f);
   })();
 }
+
+if (cur !== 'room') T = setInterval(spawn, 650);
+startMusic();

@@ -6,13 +6,48 @@
 <title>For Ananya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
+<audio id="background-audio" preload="none"></audio>
+<button class="music-toggle" id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false">
+  <span aria-hidden="true">&#9835;</span><span>Mute music</span>
+</button>
+<footer class="site-credit">Crafted especially for you by KOUSIK</footer>
 <svg width="0" height="0" style="position:absolute"><symbol id="fl" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4.5" r="3.6"/><circle cx="15.2" cy="8.3" r="3.6"/><circle cx="13.2" cy="14.4" r="3.6"/><circle cx="6.8" cy="14.4" r="3.6"/><circle cx="4.8" cy="8.3" r="3.6"/></g><circle cx="10" cy="10" r="2.6" fill="#e0b96a"/></symbol></svg>
 
+<!-- OPENING: illustrated envelope -->
+<section class="stage opening on" id="opening">
+  <p class="cap">A LITTLE SURPRISE FOR YOU</p>
+  <h1>Just for Ananya</h1>
+  <button class="intro-envelope" id="envelope-open" type="button" aria-label="Open your birthday surprise">
+    <svg viewBox="0 0 240 160" aria-hidden="true">
+      <rect x="14" y="30" width="212" height="118" rx="8" fill="#f3d3dc"/>
+      <path d="M17 37 120 112 223 37" fill="#e6bdca"/>
+      <path d="M17 141 93 83M223 141l-76-58" fill="none" stroke="#fff4f4" stroke-width="3"/>
+      <path d="m120 105-15-13c-12-11 5-23 15-10 10-13 27-1 15 10z" fill="#c76583"/>
+      <path d="M18 37 120 106 222 37" fill="none" stroke="#fff4f4" stroke-width="3"/>
+    </svg>
+    <span>Tap to open</span>
+  </button>
+  <p class="opening-note">A birthday surprise is waiting inside</p>
+</section>
+
+<!-- ATMOSPHERE: dark room -->
+<section class="stage room" id="room">
+  <div class="room-glow" aria-hidden="true"></div>
+  <p class="cap">ONE LITTLE THING FIRST</p>
+  <h2>Shhh... The room is waiting for you.</h2>
+  <button class="btn lights-button" id="lights-on" type="button">Turn on the lights</button>
+</section>
+
+<svg class="heart-transition" id="heart-transition" viewBox="0 0 100 90" aria-hidden="true">
+  <path d="M50 88C12 58 0 38 0 24 0 10 11 0 25 0c11 0 20 6 25 14C55 6 64 0 75 0c14 0 25 10 25 24 0 14-12 34-50 64z"/>
+</svg>
+<div id="light-flash" aria-hidden="true"></div>
+
 <!-- STEP 1: HEART AND ARROW -->
-<section class="stage on" id="s1">
+<section class="stage" id="s1">
   <div class="hw"><div class="glow"></div>
     <svg id="heart" viewBox="0 0 100 90"><defs><radialGradient id="hg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffc9d9"/><stop offset=".55" stop-color="#d9647f"/><stop offset="1" stop-color="#a03758"/></radialGradient></defs>
       <path d="M50 88C12 58 0 38 0 24 0 10 11 0 25 0c11 0 20 6 25 14C55 6 64 0 75 0c14 0 25 10 25 24 0 14-12 34-50 64z" fill="url(#hg)"/>
@@ -50,22 +85,26 @@
 <!-- CAKE ASSEMBLY -->
 <section class="stage" id="cake">
   <h2 class="cake-title">It's officially your day</h2>
-  <svg class="cake-svg" viewBox="0 0 320 270" role="img" aria-label="Cake slices assembling into a birthday cake with a lit candle">
-    <ellipse class="cake-plate" cx="160" cy="237" rx="125" ry="17"/>
-    <path class="cake-part cake-body" d="M52 137C52 120 100 107 160 107S268 120 268 137V198C268 215 220 228 160 228S52 215 52 198Z"/>
-    <ellipse class="cake-part cake-top" cx="160" cy="137" rx="108" ry="30"/>
-    <path class="cake-part cake-slice slice-a" d="M160 137 52 137C52 120 100 107 160 107Z"/>
-    <path class="cake-part cake-slice slice-b" d="M160 137 160 107C220 107 268 120 268 137Z"/>
-    <path class="cake-part cake-slice slice-c" d="M160 137 268 137C268 154 220 168 160 168Z"/>
-    <path class="cake-part cake-slice slice-d" d="M160 137 160 168C100 168 52 154 52 137Z"/>
-    <path class="cake-part cake-icing" d="M52 160C96 183 224 183 268 160V170C224 194 96 194 52 170Z"/>
-    <g class="cake-part cake-candle">
-      <rect x="153" y="61" width="14" height="48" rx="4"/>
-      <path d="M160 61V53" class="wick"/>
-    </g>
-    <path class="flame" d="M160 49C145 39 157 27 161 20 169 31 176 40 160 49Z"/>
-  </svg>
-  <button class="btn cake-continue" id="cake-next" data-go="3">Continue to balloons</button>
+  <div class="cake-wrap">
+    <svg class="cake-svg" viewBox="0 0 320 270" role="img" aria-label="Birthday cake with a lit candle">
+      <path class="cake-part cake-body" d="M52 137C52 120 100 107 160 107S268 120 268 137V198C268 215 220 228 160 228S52 215 52 198Z"/>
+      <ellipse class="cake-part cake-top" cx="160" cy="137" rx="108" ry="30"/>
+      <path class="cake-part cake-slice slice-a" d="M160 137 52 137C52 120 100 107 160 107Z"/>
+      <path class="cake-part cake-slice slice-b" d="M160 137 160 107C220 107 268 120 268 137Z"/>
+      <path class="cake-part cake-slice slice-c" d="M160 137 268 137C268 154 220 168 160 168Z"/>
+      <path class="cake-part cake-slice slice-d" d="M160 137 160 168C100 168 52 154 52 137Z"/>
+      <path class="cake-part cake-icing" d="M52 160C96 183 224 183 268 160V170C224 194 96 194 52 170Z"/>
+      <path class="cake-cut-guide" d="M72 151 248 123" aria-hidden="true"/>
+      <g class="cake-part cake-candle">
+        <rect x="153" y="61" width="14" height="48" rx="4"/>
+        <path d="M160 61V49" class="wick"/>
+      </g>
+      <path class="flame" d="M160 49C145 39 157 27 161 20 169 31 176 40 160 49Z"/>
+    </svg>
+    <canvas id="cake-cut-canvas" class="cake-cut-canvas" aria-label="Drag across the cake to cut a slice"
+      aria-describedby="cake-cut-prompt" aria-disabled="true"></canvas>
+  </div>
+  <p class="cake-cut-prompt" id="cake-cut-prompt">Cut the cake</p>
 </section>
 
 <!-- STEP 3: BALLOONS -->
@@ -117,6 +156,6 @@
     <button class="btn" onclick="location.reload()">Replay</button></div>
 </section>
 <div id="flash"></div>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
