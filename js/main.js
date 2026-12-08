@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 /* ============ EDIT HERE: your photographs (put files in the images/ folder) ============ */
 const PHOTOS = [
   { src: 'images/01.jpeg', alt: 'Memory 1' },
@@ -11,7 +11,7 @@ const PHOTOS = [
   { src: 'images/08.jpeg', alt: 'Memory 8' }
 ];
 /* ======================================================================================== */
-const MUSIC_TRACKS = ['music/01.mpeg', 'music/02.mpeg', 'music/03.mpeg'];
+const MUSIC_TRACKS = ['music/01.mpeg', 'music/02.mpeg?v=20261209', 'music/03.mpeg'];
 const COMPLIMENTS = [
   'You have a genuinely beautiful heart.',
   'Your kindness makes you truly special.',
@@ -77,16 +77,37 @@ async function playCurrentMusic() {
   try {
     await music.play();
   } catch (error) {
+    if (error.name === 'AbortError') return;
     handleMusicPlaybackError(error);
   }
 }
 function startMusic() {
   musicStarted = true;
   musicMuted = false;
+  music.loop = false;
   music.muted = false;
-  if (!music.src) music.src = MUSIC_TRACKS[musicIndex];
+  musicIndex = 0;
+  music.src = MUSIC_TRACKS[musicIndex];
   updateMusicButton();
   playCurrentMusic();
+}
+function playFunnyMusic() {
+  musicStarted = true;
+  musicMuted = false;
+  music.loop = true;
+  music.muted = false;
+  music.src = 'funny/01.mpeg';
+  updateMusicButton();
+  playCurrentMusic();
+}
+function stopFunnyMusic() {
+  musicStarted = false;
+  musicMuted = false;
+  music.pause();
+  music.currentTime = 0;
+  music.loop = false;
+  music.muted = false;
+  updateMusicButton();
 }
 music.addEventListener('ended', () => {
   if (!musicStarted) return;
@@ -108,7 +129,6 @@ musicButton.addEventListener('click', () => {
 $('#envelope-open').addEventListener('click', () => {
   if (sequenceBusy) return;
   sequenceBusy = true;
-  if (!musicStarted) startMusic();
   $('#heart-transition').classList.add('play');
   setTimeout(() => go('room'), 900);
   setTimeout(() => {
@@ -359,7 +379,7 @@ function balloons() {
   COMPLIMENTS.forEach((t, i) => {
     const b = document.createElement('div'), c = BC[i % 7];
     b.className = 'bl';
-    b.style.cssText = `left:${(i % 4) * 24 + 3 + R() * 6}%;top:${(i / 4 | 0) * 24 + R() * 4}%;--c1:${c[0]};--c2:${c[1]};--d:${(4 + R() * 3).toFixed(1)}s;animation-delay:-${(R() * 5).toFixed(1)}s`;
+    b.style.cssText = `left:${(i % 4) * 24 + 3 + R() * 6}%;top:${(i / 4 | 0) * 24 + R() * 4}%;--grid-column:${i % 5 + 1};--grid-row:${(i / 5 | 0) + 1};--c1:${c[0]};--c2:${c[1]};--d:${(4 + R() * 3).toFixed(1)}s;animation-delay:-${(R() * 5).toFixed(1)}s`;
     b.onpointerdown = () => pop(b, t, c);
     box.appendChild(b);
   });
@@ -435,6 +455,82 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') show(li + 1); if (e.key === 'ArrowLeft') show(li - 1); if (e.key === 'Escape') $('#lb').classList.remove('on');
 });
 
+/* ---------- PIN verification ---------- */
+(function () {
+  const gate = $('#pin-gate');
+  const site = $('#site-content');
+  const form = $('#pin-form');
+  const input = $('#pin-input');
+  const error = $('#pin-error');
+  if (!gate || !site || !form || !input || !error) return;
+
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 4);
+    error.hidden = true;
+    input.removeAttribute('aria-invalid');
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (input.value !== '7224') {
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.value = '';
+      input.focus();
+      return;
+    }
+
+    error.hidden = true;
+    input.removeAttribute('aria-invalid');
+    gate.hidden = true;
+    site.hidden = false;
+    site.inert = false;
+    $('#landing-yes').focus();
+  });
+})();
+
+/* ---------- initial choice landing ---------- */
+(function () {
+  const flow = $('#landing-flow');
+  const start = $('#landing-start');
+  const angry = $('#landing-angry');
+  const yes = $('#landing-yes');
+  const no = $('#landing-no');
+  const back = $('#landing-back');
+  if (!flow || !start || !angry || !yes || !no || !back) return;
+
+  document.body.classList.add('landing-active');
+
+  function showLandingScreen(screen) {
+    [start, angry].forEach(item => {
+      const active = item === screen;
+      if (!active) item.querySelectorAll('button').forEach(button => button.blur());
+      item.classList.toggle('landing-active', active);
+      item.inert = !active;
+      item.setAttribute('aria-hidden', String(!active));
+    });
+  }
+
+  no.addEventListener('click', () => {
+    back.focus();
+    showLandingScreen(angry);
+    playFunnyMusic();
+  });
+
+  back.addEventListener('click', () => {
+    stopFunnyMusic();
+    no.focus();
+    showLandingScreen(start);
+  });
+
+  yes.addEventListener('click', () => {
+    document.body.classList.remove('landing-active');
+    flow.hidden = true;
+    startMusic();
+    go('opening');
+  });
+})();
+
 /* ---------- STEP 5: envelope, letter, finale ---------- */
 document.querySelectorAll('#paper p').forEach((p, i) => p.style.setProperty('--i', i));
 function letter() {
@@ -464,4 +560,3 @@ function finale() {
 }
 
 if (cur !== 'room') T = setInterval(spawn, 650);
-startMusic();

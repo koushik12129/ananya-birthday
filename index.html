@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,9 +6,70 @@
 <title>For Ananya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
+<main class="pin-gate" id="pin-gate" aria-labelledby="pin-title">
+  <section class="pin-card">
+    <p class="pin-eyebrow">A PRIVATE SURPRISE</p>
+    <h1 class="pin-title" id="pin-title">Enter the PIN</h1>
+    <p class="pin-copy" id="pin-copy">Enter the 4-digit PIN to unlock your surprise.</p>
+    <form id="pin-form" novalidate>
+      <label class="pin-label" for="pin-input">PIN</label>
+      <input id="pin-input" class="pin-input" type="password" inputmode="numeric"
+        autocomplete="off" maxlength="4" required aria-describedby="pin-copy pin-error">
+      <p class="pin-error" id="pin-error" role="alert" hidden>Incorrect PIN. Try again.</p>
+      <button class="pin-submit" type="submit">Unlock surprise</button>
+    </form>
+  </section>
+</main>
+<div id="site-content" hidden inert>
+<div class="landing-flow" id="landing-flow" role="dialog" aria-modal="true" aria-labelledby="landing-question">
+  <section class="landing-screen landing-active" id="landing-start">
+    <div class="landing-cat" aria-hidden="true">
+      <svg viewBox="0 0 420 340">
+        <ellipse cx="210" cy="302" rx="150" ry="18" fill="#7a5a5933"/>
+        <path d="M94 132 112 34l73 70M326 132 308 34l-73 70" fill="#edb768" stroke="#754a3d" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M118 88l10-33 35 38M302 88l-10-33-35 38" fill="#d99196"/>
+        <path d="M78 167c0-79 58-116 132-116s132 37 132 116v70c0 58-51 86-132 86S78 295 78 237Z" fill="#edb768" stroke="#754a3d" stroke-width="10"/>
+        <ellipse cx="210" cy="209" rx="64" ry="53" fill="#fff1db"/>
+        <path d="M151 145c21-14 42-14 59-2M210 143c17-12 38-12 59 2" fill="none" stroke="#754a3d" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="180" cy="166" rx="8" ry="12" fill="#51372f"/><ellipse cx="240" cy="166" rx="8" ry="12" fill="#51372f"/>
+        <path d="m210 193-12 8 12 9 12-9Z" fill="#d77b82"/>
+        <path d="M210 210c-10 14-29 13-35 2M210 210c10 14 29 13 35 2" fill="none" stroke="#754a3d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M142 205 72 193M145 220l-77 10M278 205l70-12M275 220l77 10" fill="none" stroke="#754a3d" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="landing-copy">
+      <p>A LITTLE QUESTION</p>
+      <h2 id="landing-question">HEY!! I made something for you, Do you want to see?</h2>
+      <div class="landing-actions">
+        <button class="landing-btn yes" id="landing-yes" type="button">Yes</button>
+        <button class="landing-btn no" id="landing-no" type="button">No</button>
+      </div>
+    </div>
+  </section>
+  <section class="landing-screen" id="landing-angry" aria-hidden="true">
+    <div class="landing-cat angry-cat" aria-hidden="true">
+      <svg viewBox="0 0 420 340">
+        <ellipse cx="210" cy="302" rx="150" ry="18" fill="#65433c40"/>
+        <path d="M94 132 112 34l73 70M326 132 308 34l-73 70" fill="#9a6a58" stroke="#4d3230" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M118 88l10-33 35 38M302 88l-10-33-35 38" fill="#c78882"/>
+        <path d="M78 167c0-79 58-116 132-116s132 37 132 116v70c0 58-51 86-132 86S78 295 78 237Z" fill="#9a6a58" stroke="#4d3230" stroke-width="10"/>
+        <ellipse cx="210" cy="209" rx="64" ry="53" fill="#ead1bd"/>
+        <path d="m150 151 49 24M270 151l-49 24" fill="none" stroke="#4d3230" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="179" cy="184" rx="13" ry="9" fill="#352725"/><ellipse cx="241" cy="184" rx="13" ry="9" fill="#352725"/>
+        <path d="m210 205-12 8 12 9 12-9Z" fill="#8f4f58"/>
+        <path d="M179 229c18-12 44-12 62 0M210 229v15" fill="none" stroke="#4d3230" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="landing-copy">
+      <p>UH-OH!</p>
+      <h2>HOW DARE YOU</h2>
+      <button class="landing-btn back" id="landing-back" type="button">Go back</button>
+    </div>
+  </section>
+</div>
 <audio id="background-audio" preload="none"></audio>
 <button class="music-toggle" id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -122,11 +183,13 @@
 <!-- STEP 4: GALLERY -->
 <section class="stage" id="s4">
   <h2 class="gh">Beautiful Moments, Beautiful Memories</h2>
-  <nav class="gallery-nav" aria-label="Photo carousel navigation">
-    <button class="gallery-arrow" id="gprev" type="button" aria-label="Previous photo">&lsaquo;</button>
-    <button class="gallery-arrow" id="gnext" type="button" aria-label="Next photo">&rsaquo;</button>
-  </nav>
-  <div id="gr"></div>
+  <div class="gallery-media">
+    <div id="gr"></div>
+    <nav class="gallery-nav" aria-label="Photo carousel navigation">
+      <button class="gallery-arrow gallery-arrow-prev" id="gprev" type="button" aria-label="Previous photo">&lsaquo;</button>
+      <button class="gallery-arrow gallery-arrow-next" id="gnext" type="button" aria-label="Next photo">&rsaquo;</button>
+    </nav>
+  </div>
   <button class="btn gallery-continue" id="gallery-next" type="button">Continue</button>
 </section>
 <div id="lb"><button class="lbx" id="lbx" aria-label="Close">&times;</button><button class="lbn l" id="lbp" aria-label="Previous">&lsaquo;</button>
@@ -160,6 +223,7 @@
     <button class="btn" onclick="location.reload()">Replay</button></div>
 </section>
 <div id="flash"></div>
-<script src="js/main.js?v=5"></script>
+</div>
+<script src="js/main.js?v=16"></script>
 </body>
 </html>
