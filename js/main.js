@@ -30,7 +30,6 @@ const COMPLIMENTS = [
 ];
 const $ = s => document.querySelector(s), R = Math.random;
 const music = $('#background-audio'), musicButton = $('#music-toggle');
-const musicButtonLabel = musicButton.querySelector('span:last-child');
 const PINKS = ['#f7c6d4', '#efb0c5', '#e3d3f6', '#fff0f3'];
 const LEAF_COLORS = ['#a8c99a', '#7fae80', '#b6c98a', '#d2bd78'];
 const CONFETTI_COLORS = ['#e0b96a', '#c98b9f', '#8e6bb8', '#f4a6c0', '#fff0c9'];
@@ -64,7 +63,6 @@ document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.datas
 let sequenceBusy = false;
 function updateMusicButton() {
   const label = musicMuted ? 'Unmute music' : 'Mute music';
-  musicButtonLabel.textContent = label;
   musicButton.setAttribute('aria-label', label);
   musicButton.setAttribute('aria-pressed', String(musicStarted && !musicMuted));
 }
