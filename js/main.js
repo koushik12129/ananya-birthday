@@ -44,9 +44,9 @@ function go(target) {
   clearTimeout(stageTimer);
   document.querySelectorAll('.stage').forEach(s => s.classList.toggle('on', s.id === id));
   clearInterval(T);
-  ({ s2: tree, cake, s3: balloons, s4: gallery, s5: letter, s6: finale }[id] || (() => {}))();
+  ({ s2: tree, cake, s3: balloons, s4: gallery, s5: letter, s6: finale, s7: space }[id] || (() => {}))();
   if (id === 'room') document.querySelectorAll('.pt,.leaf,.confetti').forEach(p => p.remove());
-  else T = setInterval(spawn, 650);
+  else if (id !== 's7') T = setInterval(spawn, 650);
   if (id === 'birthday') stageTimer = setTimeout(() => go('s2'), 3600);
   if (id === 'cake') {
     stageTimer = setTimeout(() => {
@@ -543,6 +543,75 @@ function letter() {
     setTimeout(() => { p.classList.add('show'); burst(innerWidth / 2, innerHeight / 2, ['#f7c6d4', '#e0b96a', '#d9c9f0'], 20, 130); }, 1500);
   };
 }
+let spaceSceneIndex = 0;
+function showSpaceScene(index) {
+  const scenes = document.querySelectorAll('[data-space-scene]');
+  const activeScene = scenes[index];
+  if (!activeScene) return;
+  spaceSceneIndex = index;
+  activeScene.classList.add('is-active');
+  activeScene.inert = false;
+  activeScene.setAttribute('aria-hidden', 'false');
+  const nextControl = activeScene.querySelector('button');
+  if (nextControl) nextControl.focus({ preventScroll: true });
+  scenes.forEach(scene => {
+    if (scene === activeScene) return;
+    scene.classList.remove('is-active');
+    scene.inert = true;
+    scene.setAttribute('aria-hidden', 'true');
+  });
+}
+function space() {
+  showSpaceScene(0);
+}
+const planetControl = $('.space-planet-button');
+let planetPointerId = null, planetStartX = 0, planetStartY = 0, planetLastX = 0, planetLastY = 0;
+let planetYaw = 0, planetDragged = false;
+planetControl.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse' && event.button !== 0) return;
+  planetPointerId = event.pointerId;
+  planetStartX = planetLastX = event.clientX;
+  planetStartY = planetLastY = event.clientY;
+  planetControl.setPointerCapture(event.pointerId);
+  planetControl.classList.add('is-dragging');
+});
+planetControl.addEventListener('pointermove', event => {
+  if (event.pointerId !== planetPointerId) return;
+  const deltaX = event.clientX - planetLastX, deltaY = event.clientY - planetLastY;
+  planetLastX = event.clientX;
+  planetLastY = event.clientY;
+  if (Math.hypot(event.clientX - planetStartX, event.clientY - planetStartY) < 5) return;
+  planetDragged = true;
+  planetYaw += (deltaX + deltaY) * .9;
+  planetControl.style.setProperty('--planet-yaw', planetYaw + 'deg');
+});
+planetControl.addEventListener('pointerup', event => {
+  if (event.pointerId !== planetPointerId) return;
+  planetPointerId = null;
+  planetControl.classList.remove('is-dragging');
+  if (planetDragged) setTimeout(() => { planetDragged = false; }, 0);
+});
+planetControl.addEventListener('pointercancel', event => {
+  if (event.pointerId !== planetPointerId) return;
+  planetPointerId = null;
+  planetDragged = false;
+  planetControl.classList.remove('is-dragging');
+});
+planetControl.addEventListener('click', event => {
+  if (!planetDragged) return;
+  planetDragged = false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+});
+document.querySelectorAll('[data-space-next]').forEach(button => {
+  button.addEventListener('click', () => showSpaceScene(spaceSceneIndex + 1));
+});
+document.querySelectorAll('[data-space-finish]').forEach(button => {
+  button.addEventListener('click', () => {
+    go('s6');
+    $('#s6 .btn').focus({ preventScroll: true });
+  });
+});
 function finale() {
   const c = $('#cf'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
   const cols = ['#f7c6d4', '#d9c9f0', '#e0b96a', '#fff3d6', '#c98b9f', '#b9a0e0'];

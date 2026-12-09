@@ -6,7 +6,7 @@
 <title>For Ananya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 <main class="pin-gate" id="pin-gate" aria-labelledby="pin-title">
@@ -212,9 +212,43 @@
     <p>Thank you for being such a genuine and wonderful friend. I am truly grateful to know you.</p>
     <p>With warm wishes and gratitude,</p>
     <p class="sig">HAPPY BIRTHDAY, ANANYA!</p>
-    <button class="btn" data-go="6">Continue</button>
+    <button class="btn" data-go="7">Continue</button>
   </article>
 </section>
+<!-- STEP 6: friendship through space -->
+<section class="stage space-stage" id="s7" aria-label="Our friendship through space">
+  <div class="space-scene space-scene-one is-active" data-space-scene="0">
+    <p class="space-date">MID-2024</p>
+    <h2 class="space-title">Where our story began</h2>
+    <p class="space-copy">We first met while playing a game in 2024, and started out as gaming friends.</p>
+    <button class="space-star-button space-tap-glow" type="button" data-space-next aria-label="Tap the glowing star to continue">
+      <span class="space-star" aria-hidden="true"></span>
+      <span class="space-tap-label">Tap the star</span>
+    </button>
+  </div>
+  <div class="space-scene space-scene-two" data-space-scene="1" aria-hidden="true" inert>
+    <p class="space-date">THROUGHOUT 2025</p>
+    <h2 class="space-title">Many games, one friendship</h2>
+    <div class="space-moments">
+      <p>We spent 2025 playing games together.</p>
+      <p>We hadn't exchanged numbers then—we knew each other through the game.</p>
+    </div>
+    <button class="space-next space-tap-glow" type="button" data-space-next>Follow our orbit <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="space-scene space-scene-three" data-space-scene="2" aria-hidden="true" inert>
+    <p class="space-date">APRIL 17, 2026</p>
+    <h2 class="space-title">Friends beyond the game</h2>
+    <button class="space-planet-button space-tap-glow" type="button" data-space-finish aria-label="Drag to rotate the planet, or tap to continue to your birthday wish">
+      <span class="space-orbit space-orbit-one" aria-hidden="true"></span>
+      <span class="space-orbit space-orbit-two" aria-hidden="true"></span>
+      <span class="space-planet" aria-hidden="true"></span>
+    </button>
+    <p class="space-interaction-hint">The planet spins on its own. Touch and drag to turn it.</p>
+    <p class="space-copy">That day, we exchanged numbers. Since then, we've shared reels on Instagram, and you've helped test the websites I build. I really appreciate your friendship and support.</p>
+    <button class="space-next space-tap-glow" type="button" data-space-finish>Continue to birthday wish <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+<!-- STEP 7: FINALE -->
 <section class="stage" id="s6">
   <canvas id="cf"></canvas>
   <div class="fin"><p class="cap">HAPPY BIRTHDAY</p><h1 class="shine">KEEP SHINING, ANANYA!</h1>
@@ -224,6 +258,6 @@
 </section>
 <div id="flash"></div>
 </div>
-<script src="js/main.js?v=16"></script>
+<script src="js/main.js?v=21"></script>
 </body>
 </html>
